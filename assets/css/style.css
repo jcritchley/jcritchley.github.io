@@ -1,414 +1,410 @@
 /* ==========================================================================
-   Base Styles, Bootstrap Modifications & Fonts Import
+   Modern Portfolio Stylesheet
    ========================================================================== */
 
-@import url(http://fonts.googleapis.com/css?family=Ambit:100,200,300,400,500,600,700,800,900);
-
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 ::-moz-selection {
-    background: #f2c2c9;
-    color: #a4003a;
-    text-shadow: none;
+  background: #f2c2c9;
+  color: #a4003a;
+  text-shadow: none;
 }
 
 ::selection {
-    background: #16a085;
-    color: #a4003a;
-    text-shadow: none;
+  background: #16a085;
+  color: #a4003a;
+  text-shadow: none;
 }
-
-/*
- * A better looking default horizontal rule
- */
-
- hr {
-    display: block;
-    height: 1px;
-    border: 0;
-    border-top: 1px solid #ccc;
-    margin: 1em 0;
-    padding: 0;
-}
-
-.mt {
-	margin-top: 80px;
-}
-
-.mb {
-	margin-bottom: 80px;
-}
-
-/* ==========================================================================
-   General styles
-   ========================================================================== */
-
 
 body {
-    font-family: 'Muli', sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -webkit-font-smoothing: subpixel-antialiased;
-    -webkit-overflow-scrolling: touch;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a4a4a;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
 }
 
-@media (min-width: 768px){
-  #left {
-    position: absolute;
-    top: 0px;
-    bottom: 0;
-    left: 0;
-    width: 25%;
-    overflow-y: scroll; 
-  }
-  
-  #right {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    overflow-y: scroll;
-    width: 75%;
-  }
-}
-
-#left {
-  height:100%;
-  border-right:2px solid black;;
-}
-
-#right {
-  height:100%;
+header {
   text-align: center;
+  padding-top: 25px;
+  background-color: #ffffff;
 }
 
-h1, h2, h4, h5, h6 {
-	font-weight: 600;
-    color: #4a4a4a;
-	text-align: center
+header h2 {
+  font-weight: 700;
+  color: #4a4a4a;
+  font-size: 1.8em;
 }
 
-h3{
-	font-weight: 400;
-	font-size:1.1em;
-    color: #4a4a4a;
-    text-align: justify;
+header h5 {
+  font-weight: 700;
+  color: #4a4a4a;
+  font-size: 1em;
+  margin-bottom: 20px;
 }
 
-p{
-	text-align: justify;
-	font-size:0.9em;
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
 }
 
-@media (max-width: 768px) {
-  h3{ 
-  padding: 20px;
-  }  
-
-  p{
-  padding-left: 20px;
-  padding-right: 20px;
-  }
-
-  li{
-  padding-left: 20px;
-  padding-right: 20px;
-  }
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #999999;
+  cursor: pointer;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
 }
 
-ul{
-	text-align: justify;
-	font-size:0.9em;
+.nav-btn:hover {
+  color: #666666;
 }
 
-.navbar-brand {
-	font-weight: 500;
-	margin-left: -50px;
-}
-
-.navbar-default .navbar-brand {
-	color: #191919;
-}
-
-.navbar-default {
-	background-color: transparent;
-	border-color: transparent;
-	padding-bottom:30px;
-}
-
-.navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:hover, .navbar-default .navbar-nav > .active > a:focus {
-	color: #191919;
-	background-color: transparent;
-	border-bottom: 2px solid #191919
-}
-
-.navbar-default .navbar-nav > li > a {
-	color: #191919;
+.nav-btn.active {
+  color: #191919;
+  font-weight: 700;
 }
 
 /* ==========================================================================
-   Wrap Sections
+   Main Content
    ========================================================================== */
 
-#headerwrap {
-	height:350px;
-	width: 100%;
-	z-index:1;
-	position:relative;
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-#headerwrap h1 {
-	color:#ffffff;
-	padding-top: 10px;
-	padding-bottom: 20px;
-	letter-spacing: 2px;
-	font-size: 60px;
-	font-weight: bold;
-
-}
-
-#headerwrap h4 {
-	font-weight: 200;
-	color: #ffffff
-}
-
-#social {
-	padding-top: 50px;
-	padding-bottom: 50px;
-	background-color: #f2f2f2;
-}
-
-#social i {
-	font-size: 40px;
-	color: #4a4a4a
-}
-
-#social i:hover {
-	color: #FFB732
-}
-
-#social .centered {
-	text-align: center
-}
-
-#footerwrap {
-	padding-top: 70px;
-	padding-bottom: 50px;
-	background-color: #2f2f2f;
-}
-
-#footerwrap p {
-	color: #f2f2f2;
-	margin-left: 10px;
-}
-
-#workwrap {	
-	background: url(../img/work.jpg) no-repeat center top;
-	margin-top: -70px;
-	padding-top: 250px;
-	text-align:center;
-	background-attachment: relative;
-	background-position: center center;
-	min-height: 650px;
-	width: 100%;
-	
-    -webkit-background-size: 100%;
-    -moz-background-size: 100%;
-    -o-background-size: 100%;
-    background-size: 100%;
-
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
-}
-
-#workwrap h1 {
-	color:#ffffff;
-	padding-top: 10px;
-	padding-bottom: 20px;
-	letter-spacing: 4px;
-	font-size: 80px;
-	font-weight: bold;
-}
-
-#workwrap h4 {
-	font-weight: 400;
-	color: #ffffff
-}
-
-#aboutwrap {	
-	background: url(../img/about.jpg) no-repeat center top;
-	margin-top: -70px;
-	padding-top: 250px;
-	text-align:center;
-	background-attachment: relative;
-	background-position: center center;
-	min-height: 550px;
-	width: 100%;
-    -webkit-background-size: 100%;
-    -moz-background-size: 100%;
-    -o-background-size: 100%;
-    background-size: 100%;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
-}
-
-.text {
-    position: absolute;
-    color:#f00;
-    background-color:rgba(255,255,255,0.8);
-    height: 100%;
-    left:0;
-    right:0;
-    padding-right: 15px;
-    padding-left: 15px;
-
-    text-align: center;
-    z-index: 10;
-    opacity: 0;
-    -webkit-transition: all 0.5s ease;
-    -moz-transition: all 0.5s ease;
-    -o-transition: all 0.5s ease;
-    transition: all 0.5s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-@media (max-width: 768px) {
-      .text{
-      padding-right: 15px;
-      padding-left: 15px;  
-      display:none;  
-      }
-}
-
-.text:hover {
-    opacity:1;
-}
-
-.text a:hover, a:visited, a:link, a:active
-{
-    text-decoration: none;
-}
-
-.text h2 {
-    font-weight:600;
-}
-
-.textmobile {
-    display:none;
-}
-
-@media (max-width: 768px) {
-    .textmobile{
-    position: absolute;
-    color:#f00;
-    background-color:rgba(255,255,255,0.8);
-    height: 100%;
-    width:95%;
-    line-height:100px;
-    padding-right:30px;
-    text-align: center;
-    z-index: 10;
-    opacity: 0;
-    -webkit-transition: all 0.5s ease;
-    -moz-transition: all 0.5s ease;
-    -o-transition: all 0.5s ease;
-    transition: all 0.5s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center; 
-    }
-}
-
-/* Gallery */
-.gallery {
-	margin-top: 30px;
-}
-
-.gallery img {
-	z-index:1;
-}
-
-/* Remove collapsing nav-bar */
-.container .navbar-header,
-.container .navbar-collapse {
-  margin-right: 0;
-  margin-left: 0;
-}
-
-/* Always float the navbar header */
-.navbar-header {
-  float: left;
-}
-
-/* Undo the collapsing navbar */
-.navbar-collapse {
-  display: block !important;
-  height: auto !important;
-  padding-bottom: 0;
-  overflow: visible !important;
-}
-
-.navbar-toggle {
+.section {
   display: none;
 }
-.navbar-collapse {
-  border-top: 0;
+
+.section.active {
+  display: block;
 }
 
-.navbar-brand {
-  margin-left: -15px;
+/* ==========================================================================
+   Portfolio Grid
+   ========================================================================== */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 30px 0;
 }
 
-/* Always apply the floated nav */
-.navbar-nav {
-  float: left;
-  margin: 0;
-}
-.navbar-nav > li {
-  float: left;
-}
-.navbar-nav > li > a {
-  padding: 15px;
+.card {
+  position: relative;
+  overflow: hidden;
+  --card-bg: none;
 }
 
-/* Redeclare since we override the float above */
-.navbar-nav.navbar-right {
-  float: right;
+.card:hover {
+  transform: none;
 }
 
-/* Undo custom dropdowns */
-.navbar .navbar-nav .open .dropdown-menu {
+.card-link {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+}
+
+.card-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .card-link img {
+  filter: blur(2px);
+}
+
+.card-link:hover img {
+  filter: blur(2px);
+}
+
+.card-title {
   position: absolute;
-  float: left;
-  background-color: #fff;
-  border: 1px solid #ccc;
-  border: 1px solid rgba(0, 0, 0, .15);
-  border-width: 0 1px 1px;
-  border-radius: 0 0 4px 4px;
-  -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
-          box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
-}
-.navbar-default .navbar-nav .open .dropdown-menu > li > a {
-  color: #333;
-}
-.navbar .navbar-nav .open .dropdown-menu > li > a:hover,
-.navbar .navbar-nav .open .dropdown-menu > li > a:focus,
-.navbar .navbar-nav .open .dropdown-menu > .active > a,
-.navbar .navbar-nav .open .dropdown-menu > .active > a:hover,
-.navbar .navbar-nav .open .dropdown-menu > .active > a:focus {
-  color: #fff !important;
-  background-color: #428bca !important;
-}
-.navbar .navbar-nav .open .dropdown-menu > .disabled > a,
-.navbar .navbar-nav .open .dropdown-menu > .disabled > a:hover,
-.navbar .navbar-nav .open .dropdown-menu > .disabled > a:focus {
-  color: #999 !important;
-  background-color: transparent !important; 
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.75);
+  color: #191919;
 }
 
+.card:hover .card-title {
+  opacity: 1;
+}
+
+/* Mobile: always show titles when in view (scroll-based) */
+@media (max-width: 768px) {
+  .card-title {
+    opacity: 0;
+    transition: none;
+  }
+  
+  .card.title-visible .card-title {
+    opacity: 1;
+  }
+}
+
+/* Map ripple effect */
+.map-ripple {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(22, 160, 133, 0.6);
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-ripple {
+    animation: none;
+    opacity: 0;
+  }
+  
+  .card-title {
+    transition: none;
+  }
+  
+  .card-link img {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.about-headline {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #666666;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.about-content p {
+  margin-bottom: 20px;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.about-content strong {
+  font-weight: 600;
+  color: #191919;
+}
+
+.about-skills {
+  margin: 35px 0;
+  padding: 25px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.about-skills h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #191919;
+  margin-bottom: 15px;
+}
+
+.about-skills ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-skills li {
+  padding: 8px 0;
+  font-size: 0.95rem;
+  position: relative;
+  padding-left: 20px;
+}
+
+.about-skills li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #16a085;
+  font-weight: bold;
+}
+
+.about-content a {
+  color: #0066cc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.about-content a:hover {
+  color: #0052a3;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer#social {
+  padding: 50px 20px;
+  background-color: #f2f2f2;
+  margin-top: 60px;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.footer-content a {
+  color: #4a4a4a;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-content a:hover {
+  color: #FFB732;
+}
+
+.footer-content i {
+  font-size: 40px;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 15px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  .nav-btn {
+    font-size: 0.9rem;
+    padding: 6px 15px;
+  }
+
+  main {
+    padding: 0 15px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 30px 0;
+  }
+
+  .card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding: 15px;
+  }
+
+  .about-content {
+    padding: 30px 15px;
+  }
+
+  .about-content p {
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .about-headline {
+    font-size: 1rem;
+  }
+
+  .about-skills {
+    padding: 20px;
+  }
+
+  .about-skills li {
+    font-size: 0.9rem;
+  }
+
+  footer#social {
+    padding: 40px 15px;
+  }
+
+  .footer-content {
+    gap: 30px;
+  }
+
+  .footer-content i {
+    font-size: 35px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 12px;
+  }
+}
