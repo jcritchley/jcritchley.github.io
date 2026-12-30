@@ -1,67 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="assets/ico/favicon.ico">
-
-    <title>Toronto 3D Zoning</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
-
-    <!-- Custom styles for this template -->
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="shortcut icon" href="assets/ico/favicon.ico">
   
-    <!-- Google Analytics -->
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-      ga('create', 'UA-45765699-1', 'jonathancritchley.ca');
-      ga('send', 'pageview');
-    </script>  
-
-    <!-- Mapbox -->
-    <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.0/mapbox-gl.js'></script>
-    <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.0/mapbox-gl.css' rel='stylesheet' />
-
-    <style>
+  <title>Toronto 3D Zoning</title>
+  
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.0/mapbox-gl.css' rel='stylesheet' />
+  <link href="assets/css/style-new.css" rel="stylesheet">
+  
+  <style>
     .mapboxgl-popup {
-        max-width: 500px;
-        font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+      max-width: 500px;
+      font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
     }
 
     html .mapboxgl-popup-content {
       padding: 0;
-      -webkit-box-shadow: 0 0 10px 1px rgba(0,0,0,.2);
       box-shadow: 0 0 10px 1px rgba(0,0,0,.2);
       opacity: 0.95;
     }
 
     .mapboxgl-popup h3 {
-        color: #000000;
-        text-transform: uppercase;
-        font-size: 14px;
-        font-weight: bold;
-        padding-left: 5px;
-        padding-right: 25px;
-        padding-top: 5px;
-        margin: 0;
-        -webkit-border-radius: 0 0 0 0;
-        border-radius: 0 0 0 0;
-        box-shadow: 0px 1px 0px  #888888;
+      color: #000000;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: bold;
+      padding-left: 5px;
+      padding-right: 25px;
+      padding-top: 5px;
+      margin: 0;
+      border-radius: 0 0 0 0;
+      box-shadow: 0px 1px 0px #888888;
     }
 
     .mapboxgl-popup p {
-        margin: 0;
-        padding-top:5px;
+      margin: 0;
+      padding-top:5px;
     }
 
     .Commercial-Residential-Employment {
@@ -297,317 +279,221 @@
       border-right: 0;
       border-bottom: 0;
     }
+  </style>
+</head>
 
-    #infoButton{
-      position: absolute;
-      bottom:1px;
-      padding-bottom: 2px;
-      left: 0px;
-      width:150px;
-      height:30px;
-      background:#1D1D1D;
-      z-index:1000000;
-      cursor: pointer;
-      color:#999999;
-      text-align: left;
-      padding-top:5px;
-      padding-left:15px;
-      border-left: 0px solid #999999;
-      border-right: 1px solid #999999;
-      border-bottom: 1px solid #999999;
-      border-top: 0px solid #999999;
-    }
-
-    #infoClose{
-      position: absolute;
-      bottom:1px;
-      left: 0px;
-      width:325px;
-      height:30px;
-      background:#1D1D1D;
-      z-index:1000000;
-      cursor: pointer;
-      color:#999999;
-      text-align: center;
-      padding-top:5px;
-      display:none;
-    }
-
-    #infoBox{
-      position: absolute;
-      top:72px;
-      left: 0px;
-      width: 325px;
-      height:auto;
-      background:#1D1D1D;
-      z-index:1000000;
-      cursor: pointer;
-      color:#999999;
-      text-align: center;
-      padding:8px;
-      display:none;
-      opacity:0.95;
-      bottom:32px;
-      overflow:auto;
-    }
-
-    #infoBox p {
-      margin: 5px;
-      padding:0px;
-      opacity:1;
-      color:#fff;
-      opacity:1;
-      text-align: left;
-    }
-
-    #infoBox li {
-      margin: 5px;
-      padding:0px;
-      opacity:1;
-      color:#fff;
-      opacity:1;
-      text-align: left;
-    }    
-</style>
-
-  </head>
-
-  <body>
-
-    <!-- Static navbar -->
-    <div class="navbar navbar-default navbar-fixed-top" role="navigation">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="sr-only">Toronto Ward Boundary Review</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html" style="margin-left:5px;max-width:50px">JONATHAN CRITCHLEY</a>
-        </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
-            <li class="active"><a href="index.html">Home</a></li>
-          </ul>
-        </div><!--/.nav-collapse -->
+<body>
+  <div class="navbar" role="navigation">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="index.html" style="margin-left:5px;max-width:50px">JONATHAN CRITCHLEY</a>
+      </div>
+      <div class="navbar-right">
+        <ul class="nav">
+          <li class="active"><a href="index.html">Home</a></li>
+        </ul>
       </div>
     </div>
+  </div>
 
-	<section id="works"></section>
-	<div class="container">
-		<div class="row centered mt mb">
-			<div class="col-lg-8 col-lg-offset-2">
-				<h1>Toronto 3D Zoning By-Law Map</h1>
-        <br>
-        <h3 class="lead">Interactive Toronto 3D Zoning By-law map was created by combining datasets from the <a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">City of Toronto Open Data </a> website. The interactive map is powered by <a href="https://mapbox.com">Mapbox</a>.</h3>
-        <p>The building footprint, elevation and attribute data were sourced from the following datasets: </p>
-        <ul>
-        <li>
-        <strong> <a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=d431d477f9a3a410VgnVCM10000071d60f89RCRD&vgnextchannel=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">3D Massing</a></strong>: The 3D Massing datasets provides a spatial representation of building footprints and the building height (EleZ attribute). Additional attributes from the other datasets were joined to this layer using a spatial join.
-        </li>
+  <section id="works"></section>
+  
+  <main>
+    <div class="content-container">
+      <div class="row centered mt mb">
+        <div class="col-lg-8 col-lg-offset-2">
+          <h1>Toronto 3D Zoning By-Law Map</h1>
+          <br>
+          <h3 class="lead">Interactive Toronto 3D Zoning By-law map was created by combining datasets from the <a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">City of Toronto Open Data</a> website. The interactive map is powered by <a href="https://mapbox.com">Mapbox</a>.</h3>
+          <p>The building footprint, elevation and attribute data were sourced from the following datasets:</p>
+          <ul>
+            <li><strong><a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=d431d477f9a3a410VgnVCM10000071d60f89RCRD&vgnextchannel=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">3D Massing</a></strong>: The 3D Massing datasets provides a spatial representation of building footprints and the building height (EleZ attribute). Additional attributes from the other datasets were joined to this layer using a spatial join.</li>
+            <li><strong><a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=91415f9cd70bb210VgnVCM1000003dd60f89RCRD&vgnextchannel=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">Address Points</a></strong>: A spatial join was used to associate property addresses to the building footprints.</li>
+            <li><strong><a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=5a9923e69b4a6410VgnVCM10000071d60f89RCRD&vgnextchannel=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">Zoning By-Law</a></strong>: A spatial join was used to associate a land use zone category to the building footprints.</li>
+          </ul>
 
-        <li>
-        <strong> <a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=91415f9cd70bb210VgnVCM1000003dd60f89RCRD&vgnextchannel=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">Address Points</a></strong>: A spatial join was used to associate property addresses to the building footprints.
-        </li>
+          <p>Land-Use Zone colors were generally matched to the City of Toronto <a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=905abe4436161410VgnVCM10000071d60f89RCRD&vgnextchannel=2a8a036318061410VgnVCM10000071d60f89RCRD">Zoning By-Law Maps.</a> In both cases, the map base layer is provided by the service that was used.</p>
+          <p>The data and maps went through a number of drafts and experiments using Carto before creating the final 3D Zoning By-law map using Mapbox GL.</p>
+          <br>
 
-        <li>
-        <strong> <a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=5a9923e69b4a6410VgnVCM10000071d60f89RCRD&vgnextchannel=1a66e03bb8d1e310VgnVCM10000071d60f89RCRD">Zoning By-Law</a></strong>: A spatial join was used to associate a land use zone category to the building footprints.
-        </li>
-        </ul> 
+          <p style="color: #e07459"><i>Thank you for your interest in my 3D Zoning By-Law map! However, it has come to my attention that there were a number of issues with how I was categorizing and displaying the Zoning By-Law Open Data that was incorrect and misleading. A version of the map will still be available <a href="3dzone.html">here</a> for reference purposes only.
 
-        <p>Land-Use Zone colors were generally matched to the City of Toronto <a href="http://www1.toronto.ca/wps/portal/contentonly?vgnextoid=905abe4436161410VgnVCM10000071d60f89RCRD&vgnextchannel=2a8a036318061410VgnVCM10000071d60f89RCRD">Zoning By-Law Maps.</a> In both cases, the map base layer is provided by the service that was used.</p>
-        <p>The data and maps went through a number of drafts and experiments using Carto before creating the final 3D Zoning By-law map using Mapbox GL.</p>
-	
-	<br>
-				
-	<p style="color: #e07459"><i> Thank you for your interest in my 3D Zoning By-Law map! However, it has come to my attention that there were a number of issues with how I was categorizing and displaying the Zoning By-Law Open Data that was incorrect and misleading. A version of the map will still be available <a href="3dzone.html"> here</a> for reference purposes only.   
+          <br>
+          <br>
 
-        <br>
-        <br>
+          While I will not be remaking or fixing the "full screen" version, I am very excited to point you to <a href="https://www.ratio.city">RATIO.CITY</a>!</i></p>
+        </div>
 
-        While I will not be remaking or fixing the "full screen" version, I am very excited to point you to <a href="https://www.ratio.city"> RATIO.CITY</a>! 
-        </i>
-        </p>
-				
-			</div>
+        <div class="col-lg-10 col-lg-offset-1 mt">
+          <h2>3D Zoning By-Law Mapbox GL (2016)</h2>
+          <hr>
 
-			<div class="col-lg-10 col-lg-offset-1 mt">
-      <h2>3D Zoning By-Law Mapbox GL (2016)</h2>
-      <hr>
+          <div id='mapcontainer' style="height:550px; width:100%"></div>
 
-      <div id='mapcontainer' style="height:550px; width:100%">
+          <a href="tozone.html"><h4 style="color:orange;text-decoration: underline;">View Map Fullscreen</h4></a>
+        </div>
       </div>
+    </div>
+  </main>
+  
+  <footer id="social">
+    <div class="footer-content">
+      <a href="mailto:jonathan.critchley@me.com" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+      <a href="https://twitter.com/jcritchley_" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+    </div>
+  </footer>
 
-      <a href="tozone.html"><h4 style="color:orange;text-decoration: underline;">View Map Fullscreen</h4></a>
+  <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.0/mapbox-gl.js'></script>
+  <script>
+    mapboxgl.accessToken = 'pk.eyJ1IjoiamNyaXRjaGxleSIsImEiOiIyZEU3dzdFIn0.gUdlGYUAAseVj0-pDzzNvQ';
+    var map = new mapboxgl.Map({
+      container: 'mapcontainer',
+      style: 'mapbox://styles/jcritchley/ciuf0mp6c007w2jmovqflo9u6',
+      zoom: 13,
+      maxZoom: 18,
+      minZoom: 13,
+      center: [-79.396,43.647],
+      pitch: 45,
+    });
 
-      <script>
-      mapboxgl.accessToken = 'pk.eyJ1IjoiamNyaXRjaGxleSIsImEiOiIyZEU3dzdFIn0.gUdlGYUAAseVj0-pDzzNvQ';
-      var map = new mapboxgl.Map({
-          container: 'mapcontainer',
-          style: 'mapbox://styles/jcritchley/ciuf0mp6c007w2jmovqflo9u6',
-          zoom: 13,
-          maxZoom: 18,
-          minZoom: 13,
-          center: [-79.396,43.647],
-          pitch: 45,
+    // Add zoom and rotation controls to the map.
+    map.addControl(new mapboxgl.NavigationControl());
+
+    map.on('load', function() {
+      map.addSource('ZONING_ZONE_CATAGORIES_WGS84-38skdf', {
+        type: 'vector',
+        url: 'mapbox://jcritchley.4sdjp55g'
+      });
+      map.addLayer({
+        'id': 'ZONING_ZONE_CATAGORIES_WGS84-38skdf',
+        'interactive': true,
+        'type': 'fill',
+        'source': 'ZONING_ZONE_CATAGORIES_WGS84-38skdf',
+        'source-layer': 'ZONING_ZONE_CATAGORIES_WGS84-38skdf',
+        'paint': {
+          'fill-color': {
+            'property': 'Zone_Whole',
+            'type': 'categorical',
+            'stops': [
+              ['Commercial-Residential-Employment', '#D50000'],
+              ['Commercial-Residential', '#E53935'],
+              ['Commercial-Local', '#EF9A9A'],
+              ['Residential', '#FF6F00'],
+              ['Residential-Apartment', '#880E4F'],
+              ['Residential-Detached', '#FFA000'],
+              ['Residential-Semi-Detached', '#FFC107'],
+              ['Residential-Multiple', '#FFD54F'],
+              ['Residential-Townhouse', '#FFECB3'],
+              ['Institution-General', '#0277BD'],
+              ['Institution-Education', '#039BE5'],
+              ['Institution-Hospital', '#29B6F6'],
+              ['Institution-Place-Of-Worship', '#81D4FA'],
+              ['Institutional-School', '#B3E5FC'],
+              ['Open-Space', '#1B5E20'],
+              ['Open-Space-Natural', '#388E3C'],
+              ['Open-Space-Recreational', '#4CAF50'],
+              ['Open-Space-Cemetary', '#81C784'],
+              ['Open-Space-Golf', '#A5D6A7'],
+              ['Open-Space-Marina', '#C8E6C9'],
+              ['Employment-Industrial', '#311B92'],
+              ['Employment-Light-Industrial', '#512DA8'],
+              ['Employment-Heavy-Industrial', '#673AB7'],
+              ['Employment-Industrial-Office', '#9575CD'],
+              ['Utility-Transportation', '#795548'],
+              ['Unassigned', '#E0E0E0'],
+            ]
+          },
+          'fill-opacity': 0.4,
+        }
+      }, 'sand');
+
+      map.on('click', function (e) {
+        var features = map.queryRenderedFeatures(e.point, { layers: ['ZONING_ZONE_CATAGORIES_WGS84-38skdf'] });
+        if (!features.length) {
+          return;
+        }
+
+        var feature = features[0];
+
+        var popup = new mapboxgl.Popup()
+          .setLngLat(map.unproject(e.point))
+          .setHTML('<h3 class='+feature.properties.Zone_Whole+'>'+feature.properties.Zone_Whole+'</h3><p class='+feature.properties.Zone_Whole+'><b>&#9687 Zone:</b> '+feature.properties.ZN_STRING+'</br><b>&#9687 Section:</b> '+feature.properties.ZBL_SECTN+'</br><b>&#9687 Exception:</b> '+feature.properties.ZBL_EXCPTN+'</p>')
+          .addTo(map);
       });
 
-      // Add zoom and rotation controls to the map.
-      map.addControl(new mapboxgl.NavigationControl());
-
-      map.on('load', function() {
-
-        map.addSource('ZONING_ZONE_CATAGORIES_WGS84-38skdf', {
-              type: 'vector',
-              url: 'mapbox://jcritchley.4sdjp55g'
-          });
-          map.addLayer({
-              'id': 'ZONING_ZONE_CATAGORIES_WGS84-38skdf',
-          'interactive': true,
-              'type': 'fill',
-              'source': 'ZONING_ZONE_CATAGORIES_WGS84-38skdf',
-              'source-layer': 'ZONING_ZONE_CATAGORIES_WGS84-38skdf',
-              'paint': {
-            'fill-color': {
-              'property': 'Zone_Whole',
-              'type': 'categorical',
-              'stops': [
-                ['Commercial-Residential-Employment', '#D50000'],
-                ['Commercial-Residential', '#E53935'],
-                ['Commercial-Local', '#EF9A9A'],
-                ['Residential', '#FF6F00'], 
-                ['Residential-Apartment', '#880E4F'], 
-                ['Residential-Detached', '#FFA000'], 
-                ['Residential-Semi-Detached', '#FFC107'], 
-                ['Residential-Multiple', '#FFD54F'], 
-                ['Residential-Townhouse', '#FFECB3'], 
-                ['Institution-General', '#0277BD'],                 
-                ['Institution-Education', '#039BE5'],
-                ['Institution-Hospital', '#29B6F6'],
-                ['Institution-Place-Of-Worship', '#81D4FA'],
-                ['Institutional-School', '#B3E5FC'],
-                ['Open-Space', '#1B5E20'],
-                ['Open-Space-Natural', '#388E3C'],          
-                ['Open-Space-Recreational', '#4CAF50'],
-                ['Open-Space-Cemetary', '#81C784'],
-                ['Open-Space-Golf', '#A5D6A7'],
-                ['Open-Space-Marina', '#C8E6C9'],
-                ['Employment-Industrial', '#311B92'],
-                ['Employment-Light-Industrial', '#512DA8'],
-                ['Employment-Heavy-Industrial', '#673AB7'],
-                ['Employment-Industrial-Office', '#9575CD'],
-                ['Utility-Transportation', '#795548'],
-                ['Unassigned', '#E0E0E0'],         
-              ]
-            },
-            'fill-opacity': 0.4,
-              }
-        }, 'sand');
-
-        map.on('click', function (e) {
-            var features = map.queryRenderedFeatures(e.point, { layers: ['ZONING_ZONE_CATAGORIES_WGS84-38skdf'] });
-            if (!features.length) {
-                return;
-            }
-
-            var feature = features[0];
-
-            var popup = new mapboxgl.Popup()
-                .setLngLat(map.unproject(e.point))
-                .setHTML('<h3 class='+feature.properties.Zone_Whole+'>'+feature.properties.Zone_Whole+'</h3><p class='+feature.properties.Zone_Whole+'><b>&#9687   Zone:</b> '+feature.properties.ZN_STRING+'</br><b>&#9687   Section:</b> '+feature.properties.ZBL_SECTN+'</br><b>&#9687   Exception:</b> '+feature.properties.ZBL_EXCPTN+'</p>')
-                .addTo(map);
-        });
-
-        map.on('mousemove', function (e) {
-            var features = map.queryRenderedFeatures(e.point, { layers: ['ZONING_ZONE_CATAGORIES_WGS84-38skdf'] });
-            map.getCanvas().style.cursor = (features.length) ? 'pointer' : '';
-        });
-
-        map.addSource('odmassing_2014_wgs_w_address_-5becis', {
-          type: 'vector',
-          url: 'mapbox://jcritchley.019hb1y7'
-        });
-        map.addLayer({
-          'id': 'BuildingFootprint',
-          'source': 'odmassing_2014_wgs_w_address_-5becis',
-          'source-layer': 'odmassing_2014_wgs_w_address_-5becis',
-          'type': 'fill-extrusion',
-          'paint': {
-            'fill-extrusion-height': {
-                'type': 'identity',
-                'property': 'ele_z'
-            },    
-            'fill-extrusion-base':0,
-            'fill-extrusion-color': {
-              'property': 'zn_zone_ke',
-              'type': 'categorical',
-              'stops': [
-                ['Commercial-Residentail-Employment', '#D50000'],
-                ['Commercial-Residential', '#E53935'],
-                ['Commercial-Local', '#EF9A9A'],
-                ['Residential', '#FF6F00'], 
-                ['Residential-Apartment', '#880E4F'], 
-                ['Residential-Detached', '#FFA000'], 
-                ['Residential-Semi-Detached', '#FFC107'], 
-                ['Residential-Multiple-Dwelling', '#FFD54F'], 
-                ['Residential-Townhouse', '#FFECB3'], 
-                ['Institutional General', '#0277BD'],
-                ['Institutional-General', '#0277BD'],                 
-                ['Institutional Educational', '#039BE5'],
-                ['Institutional Hospital', '#29B6F6'],
-                ['Institution-Education', '#039BE5'],
-                ['Institution-Hospital', '#29B6F6'],
-                ['Institution-Place-Of-Worship', '#81D4FA'],
-                ['Institutional Place of Worship', '#81D4FA'],
-                ['Institutional-School-Zone', '#B3E5FC'],
-                ['Open-Space', '#1B5E20'],
-                ['Natural Zone', '#388E3C'],          
-                ['Open-Space-Recreational', '#4CAF50'],
-                ['Open-Space-Cemetary', '#81C784'],
-                ['Open-Space-Golf', '#A5D6A7'],
-                ['Open-Space-Marina', '#C8E6C9'],
-                ['Employment-Industrial', '#311B92'],
-                ['Employment-Light-Industrial', '#512DA8'],
-                ['Employment-Heavy-Industrial', '#673AB7'],
-                ['Employment-Industrial-Office', '#9575CD'],
-                ['Utility-Transportation', '#795548'],
-                ['Unassigned', '#E0E0E0'],  
-              ]
-            },
-            'fill-extrusion-opacity': 0.9,
-          }
-        }, 'waterway-label');
-
+      map.on('mousemove', function (e) {
+        var features = map.queryRenderedFeatures(e.point, { layers: ['ZONING_ZONE_CATAGORIES_WGS84-38skdf'] });
+        map.getCanvas().style.cursor = (features.length) ? 'pointer' : '';
       });
 
-      </script>         
-			</div>
+      map.addSource('odmassing_2014_wgs_w_address_-5becis', {
+        type: 'vector',
+        url: 'mapbox://jcritchley.019hb1y7'
+      });
+      map.addLayer({
+        'id': 'BuildingFootprint',
+        'source': 'odmassing_2014_wgs_w_address_-5becis',
+        'source-layer': 'odmassing_2014_wgs_w_address_-5becis',
+        'type': 'fill-extrusion',
+        'paint': {
+          'fill-extrusion-height': {
+            'type': 'identity',
+            'property': 'ele_z'
+          },
+          'fill-extrusion-base':0,
+          'fill-extrusion-color': {
+            'property': 'zn_zone_ke',
+            'type': 'categorical',
+            'stops': [
+              ['Commercial-Residentail-Employment', '#D50000'],
+              ['Commercial-Residential', '#E53935'],
+              ['Commercial-Local', '#EF9A9A'],
+              ['Residential', '#FF6F00'],
+              ['Residential-Apartment', '#880E4F'],
+              ['Residential-Detached', '#FFA000'],
+              ['Residential-Semi-Detached', '#FFC107'],
+              ['Residential-Multiple-Dwelling', '#FFD54F'],
+              ['Residential-Townhouse', '#FFECB3'],
+              ['Institutional General', '#0277BD'],
+              ['Institutional-General', '#0277BD'],
+              ['Institutional Educational', '#039BE5'],
+              ['Institutional Hospital', '#29B6F6'],
+              ['Institution-Education', '#039BE5'],
+              ['Institution-Hospital', '#29B6F6'],
+              ['Institution-Place-Of-Worship', '#81D4FA'],
+              ['Institutional Place of Worship', '#81D4FA'],
+              ['Institutional-School-Zone', '#B3E5FC'],
+              ['Open-Space', '#1B5E20'],
+              ['Natural Zone', '#388E3C'],
+              ['Open-Space-Recreational', '#4CAF50'],
+              ['Open-Space-Cemetary', '#81C784'],
+              ['Open-Space-Golf', '#A5D6A7'],
+              ['Open-Space-Marina', '#C8E6C9'],
+              ['Employment-Industrial', '#311B92'],
+              ['Employment-Light-Industrial', '#512DA8'],
+              ['Employment-Heavy-Industrial', '#673AB7'],
+              ['Employment-Industrial-Office', '#9575CD'],
+              ['Utility-Transportation', '#795548'],
+              ['Unassigned', '#E0E0E0'],
+            ]
+          },
+          'fill-extrusion-opacity': 0.9,
+        }
+      }, 'waterway-label');
+    });
+  </script>
 
-		</div><!--/row -->
-	</div><!--/container -->
-	
-	<div id="social">
-		<div class="container" >
-			<div class="row centered">
-				<div class="col-md-4">
-					<a href="mailto:jonathan.critchley@me.com" ><i class="fa fa-envelope-o"></i></a>
-				</div>
-				<div class="col-md-4">
-					
-				</div>	
-				<div class="col-md-4">
-					<a href="https://twitter.com/Afrikanadese" target="_blank"><i class="fa fa-twitter"></i></a>
-				</div>			
-			</div><!--/row -->
-		</div><!--/container -->
-	</div><!--/social -->
-
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-  </body>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      document.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.className = 'map-ripple';
+        ripple.style.left = e.clientX + 'px';
+        ripple.style.top = e.clientY + 'px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+  </script>
+</body>
 </html>
