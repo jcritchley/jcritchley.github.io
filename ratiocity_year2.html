@@ -1,315 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="assets/ico/favicon.ico">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="shortcut icon" href="assets/ico/favicon.ico">
+  
+  <title>Ratio.City - Year 2</title>
+  
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style-new.css" rel="stylesheet">
+</head>
 
-    <title>Ratio.City - Year 2</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
-
-    <!-- Custom styles for this template -->
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link href="assets/css/font-awesome.min.css" rel="stylesheet">  
-
-    <!-- Google Analytics -->
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-      ga('create', 'UA-45765699-1', 'jonathancritchley.ca');
-      ga('send', 'pageview');
-    </script>  
-
-  </head>
-
-  <body>
-
-    <!-- Static navbar -->
-    <div class="navbar navbar-default navbar-fixed-top" role="navigation">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="sr-only">Ratio.City - Year 2</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html" style="margin-left:5px;max-width:50px">JONATHAN CRITCHLEY</a>
-        </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
-            <li class="active"><a href="index.html">Home</a></li>
-          </ul>
-        </div><!--/.nav-collapse -->
+<body>
+  <div class="navbar" role="navigation">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="index.html" style="margin-left:5px;max-width:50px">JONATHAN CRITCHLEY</a>
+      </div>
+      <div class="navbar-right">
+        <ul class="nav">
+          <li class="active"><a href="index.html">Home</a></li>
+        </ul>
       </div>
     </div>
+  </div>
 
   <section id="works"></section>
-  <div class="container">
-    <div class="row centered mt mb">
-      <div class="col-lg-8 col-lg-offset-2">
-        
-        <h1>Ratio.City - Year 2</h1>
-        <br>
-        <h3 class="lead">I have been involved from the early days at <a href="https://www.ratio.city">Ratio.City</a>, helping develop the ideas and concepts from proof of concept all the way to a fully realized commercial product, helping to define a template to be reused as we expand geographically.</h3> 
-        <p>Below is a summary of various UI, UX, Datasets and services I was involved in planning, designing, and developing during the second year.</p>
-      </div>   
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Layer List Design + Legends</h2>
-        <p>As the platform has expanded geographically, adding significantly more layers, the layer list has had to adapt and keep up, designed with integrated legend per layer and quick access to jump between Geographies. Individually responsible for creating +100 map styles, combining multiple datasets using the Mapbox GL style specification. A legend service was created to display categorical and numeric legends, in many cases converting Mabpox GL styles directly into legends.</p>
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px"> 
-        <br>
-        <!-- <h4 >Map Layers: Official Plan - Land Use </h4> --> 
-        <img class="img-responsive" src="assets/img/ratio_city_2/layer_list.png">   
-        <!-- <br> -->
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px"> 
-        <br>
-        <!-- <h4 >Map Layers: Official Plan - Land Use </h4> --> 
-        <img class="img-responsive" src="assets/img/ratio_city_2/numeric_legend.png">   
-        <br>
-      </div>
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Data Processing + Visualization</h2>
-        <p>Produced original map layers combining multiple data layers, generating new insight into different aspects of the built environment. Layers were processed and combined using PostGIS with SQL functions used to create a repeatable process. Calculated properties like parcel coverage and Floor Area Ratio presented interesting opportunities to visualize in the map.</p>
-      </div> 
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
-        <p style="text-align: center;"></p>
-        <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/layers.png">
-        <br>                                                                                                     
-      </div> 
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Aerial Imagery</h2>
-        <p>Using Historical (1939 - 2009) and more recent Orthorectified (2011 - 2018) aerial imagery from the City of Toronto Open Data. Allow users to explore Historical and Ortho at the same time to compare and contrast with each other, and other map layers like Development Applications to review site change over time.</p>
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
-        <p style="text-align: center;"></p>
-        <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/historical.gif">
-        <br>                                                                                                     
-      </div>
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Multi-Massing</h2>
-        <p>A significant time was spent modifying the Development Potential Massing tools to allow users to split sites and manage multiple independent massings at the same time. It required a complete overhaul of the web app logic which previously only handled a single massing, requiring rethinking user interactions to switch active selections and interfaces to summarize even more complex information accross the app.</p>
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px"> 
-        <br>
-        <!-- <h4 >Map Layers: Official Plan - Land Use </h4> --> 
-        <img class="img-responsive" src="assets/img/ratio_city_2/multi_massing.png">   
-        <br>
-      </div>
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Automatic and Suggested Massing Input Values</h2>
-        <p>As we built up our database of spatial policy data we were able to start auto populating massing inputs using values relating to policy on parcels of land and relevant to where users had selected frontages on a site. The inputs were modified to tell users what suggested values were, and allowed resetting once modified.</p>
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px"> 
-        <br>
-        <!-- <h4 >Map Layers: Official Plan - Land Use </h4> --> 
-        <img class="img-responsive" src="assets/img/ratio_city_2/input_tooltips.png">   
-        <br>
-      </div>
-
-      <div class="col-lg-8 col-lg-offset-2">
-        <br>
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Reports</h2>
-      
-        <p>Due to the collaborative nature of the industry and planning process, we recognize the value in being able to easily summarize, export and share work. One way of helping users achieve that was printable reports.</p>
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-2">
-        <div class="row">
-          <div class="col-md-4">
-
-            <h3 style="font-weight: bold">Planning Policy Summary:</h3>
-            <p>Single page report providing instant summary of all policy layers intersecting a site, including two maps of Zoning By-Law Categories and Official Plan Land Use Layers.</p> 
-          
-          </div>
-          <div class="col-md-8">
-
-            <!-- <div class="col-lg-6 col-lg-offset-1 mt" style="margin-top: 0px"> -->
-            <p style="text-align: center;"></p>
-            <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/policy_report.png">
-            <br>                                                                                                     
-            <!-- </div>  -->
-
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-4">
-            
-            <h3 style="font-weight: bold">Development Potential</h3>
-            <p>Multi-page report providing instant summary of site analysis and built form evaluation, including a customizable view of the 3D Massing Model, list of parcels in land assembly, total site area, GCA, GFA, NSA, density. Additional pages record the assumptions and inputs (setbacks, angular planes) and provides a detailed floor by floor breakdown of areas. <a href="https://d3js.org">D3.js</a> was used to create mini key maps for multi-massing developments.</p>
-
-          </div>
-          <div class="col-md-8">
-
-            <!-- <div class="col-lg-6 col-lg-offset-1 mt" style="margin-top: 0px"> -->
-            <p style="text-align: center;"></p>
-            <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/dev_potential.png">
-            <br>                                                                                                     
-            <!-- </div>  -->
-
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-4">
-            
-            <h3 style="font-weight: bold">Development Applications</h3>
-            <p>Multi-page report providing exploratory Spatio-temporal Data Visualisation of development applications at the neighbourhood and ward level, allowing users to explore and compare status of other applications over time around a site of interest.</p>
-
-          </div>
-          <div class="col-md-8">
-
-            <!-- <div class="col-lg-6 col-lg-offset-1 mt" style="margin-top: 0px"> -->
-            <p style="text-align: center;"></p>
-            <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/dev_apps.png">
-            <br>                                                                                                        
-            <!-- </div>  -->
-
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-4">
-            
-            <h3 style="font-weight: bold">Shadow Studies</h3>
-            <p>Multi-page report based on Development Potential 3D Massing Model, with built in checks if net new shadows intersect with over 2,000 public green areas within the City of Toronto, a summary map of the shadow spread for all hours, and 8-10 hourly maps (depending on month), displaying hour by hour shadow spread, neighbourhood shadows and net new shadows.</p>
-
-          </div>
-          <div class="col-md-8">
-
-            <!-- <div class="col-lg-6 col-lg-offset-1 mt" style="margin-top: 0px"> -->
-            <p style="text-align: center;"></p>
-            <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/shadow_report.gif">
-            <br>                                                                                                        
-            <!-- </div>  -->
-
-          </div>
-        </div>
-
-      </div>
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Custom Widgets Summarizing Development Applications</h2>
-        <p>Providing a quick summary view of development applications around a selected site, with applications in the map as point and extruded polygons, with the ability to expand and reduce the buffer area. The widget summarizes indivdual applications with quick links and ability to export the data to .xlsx/spreadsheet.  </p>
-
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
-        <p style="text-align: center;"></p>
-        <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/customwidget.png">
-        <br>                                                                                                     
-      </div> 
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Dynamic Legends</h2>
-        <p>Created for Planning Policy Summary reports in order to reduce the size of the map legends that occupy a printed page. They serve a secondary function to help users understand what is in view as they navigate around a map. The maps are synced using <a href="https://github.com/mapbox/mapbox-gl-sync-move">Mapbox GL Sync Move</a> so that both maps and their legends update at the same time. </p>
-
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
-        <p style="text-align: center;"></p>
-        <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/policy_legend.gif">
-        <br>                                                                                                     
-      </div> 
-
-      <div class="col-md-8 col-md-offset-2">
-        <br>
-        <br>
-        <!-- <h2 style="font-weight: bold; text-align: left;">Dynamic Legends</h2> -->
-        <p>Dynamic legends were also created for development massings, providing quick feedback for the different colors highlighting errors and where the development was over the As of Right height.</p>
-
-      </div>
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
-        <p style="text-align: center;"></p>
-        <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/massing_legend.gif">
-        <br>                                                                                                     
-      </div> 
-
-      <div class="col-lg-8 col-lg-offset-2">
-        <br>
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Multi-Massing + Split</h2>
-        <p> A popular request was the ability to subdivide parcels in order to generate multiple massing. The split tool uses <a href="https://github.com/mapbox/mapbox-gl-draw">Mapbox GL Draw</a> and <a href="https://turfjs.org">Turf.js</a> to help visualize the resulting areas, calculating length of sides and avoiding generating invalid geometry.</p>
-
-      </div>
-
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px"> 
-        <br>
-        <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/split_tool.gif">    
-        <br>
-      </div> 
-
-      <div class="col-lg-8 col-lg-offset-2">
-        <br>
-        <br>
-        <h2 style="font-weight: bold; text-align: left;">Measure Tool</h2>
-        <p> Using <a href="https://github.com/mapbox/mapbox-gl-draw">Mapbox GL Draw</a> and <a href="https://turfjs.org">Turf.js</a> to create a quick access measure tool to allow users to measure custom drawn lines and areas. </p>
-      </div>
-      
-      <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px"> 
-        <br>
-        <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/measure.gif">    
-        <br>
-      </div> 
-
-    </div><!--/row -->
-  </div><!--/container -->
   
-  <div id="social">
-    <div class="container" >
-      <div class="row centered">
-        <div class="col-md-4">
-          <a href="mailto:jonathan.critchley@me.com" ><i class="fa fa-envelope-o"></i></a>
+  <main>
+    <div class="content-container">
+      <div class="row centered mt mb">
+        <div class="col-lg-8 col-lg-offset-2">
+          <h1>Ratio.City - Year 2</h1>
+          <br>
+          <h3 class="lead">I have been involved from the early days at <a href="https://www.ratio.city">Ratio.City</a>, helping develop the ideas and concepts from proof of concept all the way to a fully realized commercial product, helping to define a template to be reused as we expand geographically.</h3>
+          <p>Below is a summary of various UI, UX, Datasets and services I was involved in planning, designing, and developing during the second year.</p>
         </div>
-        <div class="col-md-4">
-          
-        </div>  
-        <div class="col-md-4">
-          <a href="https://twitter.com/Afrikanadese" target="_blank"><i class="fa fa-twitter"></i></a>
-        </div>      
-      </div><!--/row -->
-    </div><!--/container -->
-  </div><!--/social -->
 
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Layer List Design + Legends</h2>
+          <p>As the platform has expanded geographically, adding significantly more layers, the layer list has had to adapt and keep up, designed with integrated legend per layer and quick access to jump between Geographies. Individually responsible for creating +100 map styles, combining multiple datasets using the Mapbox GL style specification. A legend service was created to display categorical and numeric legends, in many cases converting Mabpox GL styles directly into legends.</p>
+        </div>
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-  </body>
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <br>
+          <img class="img-responsive" src="assets/img/ratio_city_2/layer_list.png" alt="Layer list design" loading="lazy">
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <br>
+          <img class="img-responsive" src="assets/img/ratio_city_2/numeric_legend.png" alt="Numeric legend" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Data Processing + Visualization</h2>
+          <p>Produced original map layers combining multiple data layers, generating new insight into different aspects of the built environment. Layers were processed and combined using PostGIS with SQL functions used to create a repeatable process. Calculated properties like parcel coverage and Floor Area Ratio presented interesting opportunities to visualize in the map.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <p style="text-align: center;"></p>
+          <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/layers.png" alt="Data layers" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Aerial Imagery</h2>
+          <p>Using Historical (1939 - 2009) and more recent Orthorectified (2011 - 2018) aerial imagery from the City of Toronto Open Data. Allow users to explore Historical and Ortho at the same time to compare and contrast with each other, and other map layers like Development Applications to review site change over time.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <p style="text-align: center;"></p>
+          <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/historical.gif" alt="Historical aerial imagery" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Multi-Massing</h2>
+          <p>A significant time was spent modifying the Development Potential Massing tools to allow users to split sites and manage multiple independent massings at the same time. It required a complete overhaul of the web app logic which previously only handled a single massing, requiring rethinking user interactions to switch active selections and interfaces to summarize even more complex information accross the app.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <br>
+          <img class="img-responsive" src="assets/img/ratio_city_2/multi_massing.png" alt="Multi-massing" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Automatic and Suggested Massing Input Values</h2>
+          <p>As we built up our database of spatial policy data we were able to start auto populating massing inputs using values relating to policy on parcels of land and relevant to where users had selected frontages on a site. The inputs were modified to tell users what suggested values were, and allowed resetting once modified.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <br>
+          <img class="img-responsive" src="assets/img/ratio_city_2/input_tooltips.png" alt="Input tooltips" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-lg-8 col-lg-offset-2">
+          <br>
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Reports</h2>
+          <p>Due to the collaborative nature of the industry and planning process, we recognize the value in being able to easily summarize, export and share work. One way of helping users achieve that was printable reports.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-2">
+          <div class="row">
+            <div class="col-md-4">
+              <h3 style="font-weight: bold">Planning Policy Summary:</h3>
+              <p>Single page report providing instant summary of all policy layers intersecting a site, including two maps of Zoning By-Law Categories and Official Plan Land Use Layers.</p>
+            </div>
+            <div class="col-md-8">
+              <p style="text-align: center;"></p>
+              <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/policy_report.png" alt="Policy report" loading="lazy">
+              <br>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <h3 style="font-weight: bold">Development Potential</h3>
+              <p>Multi-page report providing instant summary of site analysis and built form evaluation, including a customizable view of the 3D Massing Model, list of parcels in land assembly, total site area, GCA, GFA, NSA, density. Additional pages record the assumptions and inputs (setbacks, angular planes) and provides a detailed floor by floor breakdown of areas. <a href="https://d3js.org">D3.js</a> was used to create mini key maps for multi-massing developments.</p>
+            </div>
+            <div class="col-md-8">
+              <p style="text-align: center;"></p>
+              <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/dev_potential.png" alt="Development potential report" loading="lazy">
+              <br>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <h3 style="font-weight: bold">Development Applications</h3>
+              <p>Multi-page report providing exploratory Spatio-temporal Data Visualisation of development applications at the neighbourhood and ward level, allowing users to explore and compare status of other applications over time around a site of interest.</p>
+            </div>
+            <div class="col-md-8">
+              <p style="text-align: center;"></p>
+              <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/dev_apps.png" alt="Development applications report" loading="lazy">
+              <br>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <h3 style="font-weight: bold">Shadow Studies</h3>
+              <p>Multi-page report based on Development Potential 3D Massing Model, with built in checks if net new shadows intersect with over 2,000 public green areas within the City of Toronto, a summary map of the shadow spread for all hours, and 8-10 hourly maps (depending on month), displaying hour by hour shadow spread, neighbourhood shadows and net new shadows.</p>
+            </div>
+            <div class="col-md-8">
+              <p style="text-align: center;"></p>
+              <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/shadow_report.gif" alt="Shadow studies report" loading="lazy">
+              <br>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Custom Widgets Summarizing Development Applications</h2>
+          <p>Providing a quick summary view of development applications around a selected site, with applications in the map as point and extruded polygons, with the ability to expand and reduce the buffer area. The widget summarizes indivdual applications with quick links and ability to export the data to .xlsx/spreadsheet.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <p style="text-align: center;"></p>
+          <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/customwidget.png" alt="Custom widget" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Dynamic Legends</h2>
+          <p>Created for Planning Policy Summary reports in order to reduce the size of the map legends that occupy a printed page. They serve a secondary function to help users understand what is in view as they navigate around a map. The maps are synced using <a href="https://github.com/mapbox/mapbox-gl-sync-move">Mapbox GL Sync Move</a> so that both maps and their legends update at the same time.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <p style="text-align: center;"></p>
+          <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/policy_legend.gif" alt="Policy legend" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-md-8 col-md-offset-2">
+          <br>
+          <br>
+          <p>Dynamic legends were also created for development massings, providing quick feedback for the different colors highlighting errors and where the development was over the As of Right height.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <p style="text-align: center;"></p>
+          <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/massing_legend.gif" alt="Massing legend" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-lg-8 col-lg-offset-2">
+          <br>
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Multi-Massing + Split</h2>
+          <p>A popular request was the ability to subdivide parcels in order to generate multiple massing. The split tool uses <a href="https://github.com/mapbox/mapbox-gl-draw">Mapbox GL Draw</a> and <a href="https://turfjs.org">Turf.js</a> to help visualize the resulting areas, calculating length of sides and avoiding generating invalid geometry.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <br>
+          <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/split_tool.gif" alt="Split tool" loading="lazy">
+          <br>
+        </div>
+
+        <div class="col-lg-8 col-lg-offset-2">
+          <br>
+          <br>
+          <h2 style="font-weight: bold; text-align: left;">Measure Tool</h2>
+          <p>Using <a href="https://github.com/mapbox/mapbox-gl-draw">Mapbox GL Draw</a> and <a href="https://turfjs.org">Turf.js</a> to create a quick access measure tool to allow users to measure custom drawn lines and areas.</p>
+        </div>
+
+        <div class="col-lg-10 col-lg-offset-1 mt" style="margin-top: 0px">
+          <br>
+          <img class="img-responsive" style="margin-left: auto; margin-right: auto; display: block;" src="assets/img/ratio_city_2/measure.gif" alt="Measure tool" loading="lazy">
+          <br>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer id="social">
+    <div class="footer-content">
+      <a href="mailto:jonathan.critchley@me.com" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+      <a href="https://twitter.com/jcritchley_" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      document.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.className = 'map-ripple';
+        ripple.style.left = e.clientX + 'px';
+        ripple.style.top = e.clientY + 'px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+  </script>
+</body>
 </html>
