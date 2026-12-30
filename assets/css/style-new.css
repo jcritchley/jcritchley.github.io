@@ -1,0 +1,410 @@
+/* ==========================================================================
+   Modern Portfolio Stylesheet
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::-moz-selection {
+  background: #f2c2c9;
+  color: #a4003a;
+  text-shadow: none;
+}
+
+::selection {
+  background: #16a085;
+  color: #a4003a;
+  text-shadow: none;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a4a4a;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding-top: 25px;
+  background-color: #ffffff;
+}
+
+header h2 {
+  font-weight: 700;
+  color: #4a4a4a;
+  font-size: 1.8em;
+}
+
+header h5 {
+  font-weight: 700;
+  color: #4a4a4a;
+  font-size: 1em;
+  margin-bottom: 20px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #999999;
+  cursor: pointer;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: #666666;
+}
+
+.nav-btn.active {
+  color: #191919;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Main Content
+   ========================================================================== */
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* ==========================================================================
+   Portfolio Grid
+   ========================================================================== */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 30px 0;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  --card-bg: none;
+}
+
+.card:hover {
+  transform: none;
+}
+
+.card-link {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+}
+
+.card-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .card-link img {
+  filter: blur(2px);
+}
+
+.card-link:hover img {
+  filter: blur(2px);
+}
+
+.card-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.75);
+  color: #191919;
+}
+
+.card:hover .card-title {
+  opacity: 1;
+}
+
+/* Mobile: always show titles when in view (scroll-based) */
+@media (max-width: 768px) {
+  .card-title {
+    opacity: 0;
+    transition: none;
+  }
+  
+  .card.title-visible .card-title {
+    opacity: 1;
+  }
+}
+
+/* Map ripple effect */
+.map-ripple {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(22, 160, 133, 0.6);
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-ripple {
+    animation: none;
+    opacity: 0;
+  }
+  
+  .card-title {
+    transition: none;
+  }
+  
+  .card-link img {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.about-headline {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #666666;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.about-content p {
+  margin-bottom: 20px;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.about-content strong {
+  font-weight: 600;
+  color: #191919;
+}
+
+.about-skills {
+  margin: 35px 0;
+  padding: 25px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.about-skills h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #191919;
+  margin-bottom: 15px;
+}
+
+.about-skills ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-skills li {
+  padding: 8px 0;
+  font-size: 0.95rem;
+  position: relative;
+  padding-left: 20px;
+}
+
+.about-skills li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #16a085;
+  font-weight: bold;
+}
+
+.about-content a {
+  color: #0066cc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.about-content a:hover {
+  color: #0052a3;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer#social {
+  padding: 50px 20px;
+  background-color: #f2f2f2;
+  margin-top: 60px;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.footer-content a {
+  color: #4a4a4a;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-content a:hover {
+  color: #FFB732;
+}
+
+.footer-content i {
+  font-size: 40px;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 15px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  .nav-btn {
+    font-size: 0.9rem;
+    padding: 6px 15px;
+  }
+
+  main {
+    padding: 0 15px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 30px 0;
+  }
+
+  .card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding: 15px;
+  }
+
+  .about-content {
+    padding: 30px 15px;
+  }
+
+  .about-content p {
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .about-headline {
+    font-size: 1rem;
+  }
+
+  .about-skills {
+    padding: 20px;
+  }
+
+  .about-skills li {
+    font-size: 0.9rem;
+  }
+
+  footer#social {
+    padding: 40px 15px;
+  }
+
+  .footer-content {
+    gap: 30px;
+  }
+
+  .footer-content i {
+    font-size: 35px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 12px;
+  }
+}
