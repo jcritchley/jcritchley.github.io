@@ -509,6 +509,10 @@ main.project-page {
   margin-bottom: 1rem;
 }
 
+.content-wrapper h4 {
+  margin-bottom: 15px;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
