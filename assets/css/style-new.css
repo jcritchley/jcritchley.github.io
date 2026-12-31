@@ -100,6 +100,11 @@ main.index-main {
   padding-bottom: 20px !important;
 }
 
+/* Index header h5 - add more space between subtitle and nav buttons */
+#index-header h5 {
+  margin-bottom: 20px !important;
+}
+
 .section {
   display: none;
 }
