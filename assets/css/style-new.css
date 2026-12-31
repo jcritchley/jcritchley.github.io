@@ -94,11 +94,6 @@ main.index-main {
   margin-top: 30px;
 }
 
-/* Index header h5 - add more space between subtitle and nav buttons */
-#index-header h5 {
-  margin-bottom: 30px !important;
-}
-
 .section {
   display: none;
 }
