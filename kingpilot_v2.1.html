@@ -1,44 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="assets/ico/favicon.ico">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="shortcut icon" href="assets/ico/favicon.ico">
 
-    <title>King Street Pilot</title>
+  <title>King Street Pilot</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style-new.css" rel="stylesheet">
 
-    <!-- Custom styles for this template -->
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Google Analytics -->
+  <script>
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
-    <!-- jQuery -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-  
-    <!-- Google Analytics -->
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+    ga('create', 'UA-45765699-1', 'jonathancritchley.ca');
+    ga('send', 'pageview');
+  </script>  
 
-      ga('create', 'UA-45765699-1', 'jonathancritchley.ca');
-      ga('send', 'pageview');
-    </script>  
-
-    <!-- Mapbox -->
-    <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.41.0/mapbox-gl.js'></script>
-    <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.41.0/mapbox-gl.css' rel='stylesheet' />
-
-    <!-- Load perfect-scrollbar -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.10/css/perfect-scrollbar.min.css"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.10/js/min/perfect-scrollbar.jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.10/js/min/perfect-scrollbar.min.js"></script>
+  <!-- Mapbox -->
+  <script src='https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.js'></script>
+  <link href='https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.css' rel='stylesheet' />
 
     <style>
 
@@ -51,26 +41,51 @@
       position:relative;
     }
 
-    .navbar-brand {
+    .navbar.navbar-bottom {
+      position: fixed;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: auto;
+      pointer-events: none;
+    }
+
+    .navbar-bottom .navbar-brand,
+    .navbar-bottom .nav {
+      pointer-events: auto;
+    }
+
+    .navbar-bottom .navbar-brand {
       font-weight: 900;
-      font-size:20px;
-      margin-left: -50px;
+      font-size: 20px;
+      color: #000;
+      text-decoration: none;
+      padding: 8px 15px;
     }
 
-    .navbar-default .navbar-brand {
-    color: #000000;
+    .navbar-bottom .nav {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
-    .navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:hover, .navbar-default .navbar-nav > .active > a:focus {
-    font-weight: 900;
-    font-size:20px;  
-    color: #000000;
-    background-color: transparent;
-    border-bottom: 5px solid #000000
-    }
-
-    .navbar-default .navbar-nav > li > a {
-    color: #000000;
+    .navbar-bottom .nav > li > a,
+    .navbar-bottom .nav > li {
+      color: #000;
+      font-weight: 900;
+      font-size: 20px;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 8px 15px;
     }
 
     /* Infobox */
@@ -81,7 +96,7 @@
       height:45px;
       font-weight: 900;
       font-size:20px;
-      z-index:1000000;
+      z-index:100;
       cursor: pointer;
       text-align: center;
       color: #000000;
@@ -94,7 +109,7 @@
       width: 600px;
       height:auto;
       background:#fff;
-      z-index:1000002;
+      z-index:100;
       cursor: pointer;
       color:#000;
       text-align: center;
@@ -110,9 +125,9 @@
     #infoBox{
       position: absolute;
       width: 600px;
-      height:auto;
+      max-height: 70vh;
       background:#fff;
-      z-index:1000000;
+      z-index:99;
       color:#999999;
       text-align: center;
       padding:8px;
@@ -123,6 +138,7 @@
       right: 0;
       bottom:260px;
       margin: auto;
+      overflow-y: auto;
     }
 
     /* Resize for Mobile */
@@ -139,7 +155,8 @@
       bottom:39px;      
       }
 
-    .navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:hover, .navbar-default .navbar-nav > .active > a:focus {
+    .navbar-bottom .nav > li > a,
+    .navbar-bottom .nav > li {
     font-weight: 900;
     font-size:12px;  
     color: #000000;
@@ -239,25 +256,12 @@
   <body>
 
     <!-- Static navbar -->
-    <div class="navbar navbar-default navbar-fixed-bottom" role="navigation">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="sr-only">Toronto Ward Boundary Review</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html" style="margin-left:5px;max-width:50px">JONATHAN CRITCHLEY</a>
-        </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
-            <li class="active"><a href="index.html">HOME</a></li>
-            <li class="active" id='infoButton'>ABOUT</li>
-          </ul>
-        </div><!--/.nav-collapse -->
-
-      </div>
+    <div class="navbar navbar-bottom" role="navigation">
+      <a class="navbar-brand" href="index.html">JONATHAN CRITCHLEY</a>
+      <ul class="nav">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="#" id='infoButton'>ABOUT</a></li>
+      </ul>
     </div>
 
     <!-- More Info - Infobox -->
@@ -595,29 +599,20 @@ map.on('load', function() {
         }
 });
       
-      //Informaiton Pannel 
-      $(function() {
-      $('#infoBox').perfectScrollbar();
-      });
+      //Information Pannel 
+      document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('infoButton').addEventListener('click', function() {
+          document.getElementById('infoClose').style.display = 
+            document.getElementById('infoClose').style.display === 'block' ? 'none' : 'block';
+          document.getElementById('infoBox').style.display = 
+            document.getElementById('infoBox').style.display === 'block' ? 'none' : 'block';
+        });
 
-      $(document).ready(function(){
-      $("#infoButton").click(function(){
-        $("#infoClose").toggle();
-        $("#infoBox").toggle();  
-
-      });
-      $("#infoClose").click(function(){
-        $("#infoClose").toggle();
-        $("#infoBox").toggle();  
-   
-      });  
+        document.getElementById('infoClose').addEventListener('click', function() {
+          document.getElementById('infoClose').style.display = 'none';
+          document.getElementById('infoBox').style.display = 'none';
+        });
       });
       </script>
-
-    <!-- Bootstrap
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-
-    <script src="assets/js/bootstrap.min.js"></script>
   </body>
 </html>
