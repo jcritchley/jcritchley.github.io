@@ -49,6 +49,24 @@
       left: 0;
       right: 0;
       z-index: 1000;
+      background: rgba(255,255,255,0.9);
+      padding: 10px 0;
+    }
+
+    .navbar-bottom .navbar-brand {
+      font-weight: 900;
+      font-size: 20px;
+      color: #000;
+    }
+
+    .navbar-bottom .nav > li > a {
+      color: #000;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .navbar-bottom .nav > .active > a {
+      border-bottom: 5px solid #000;
     }
 
     body {
@@ -1094,8 +1112,12 @@
           document.getElementById('infoBox').style.display = 'none';
         });
 
-        // CN tower toggle and layer styling
-        document.getElementById('mapboxfull').addEventListener('click', function() {
+        // CN tower toggle and layer styling - use document click since map captures events
+        document.body.addEventListener('click', function(e) {
+          // Only trigger if clicking on the map area, not on navbar or info box
+          if (e.target.closest('.navbar') || e.target.closest('#infoBox') || e.target.closest('#infoClose')) {
+            return;
+          }
           var cnTower = document.getElementById('cn_tower');
           var moveArea = document.querySelector('.move-area');
           cnTower.style.display = cnTower.style.display === 'block' ? 'none' : 'block';
