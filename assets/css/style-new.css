@@ -89,6 +89,11 @@ main {
   margin-top: 0;
 }
 
+/* Index page specific styles - restore original spacing */
+main.index-main {
+  margin-top: 30px;
+}
+
 .section {
   display: none;
 }
