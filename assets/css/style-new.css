@@ -96,8 +96,8 @@ main.index-main {
 
 /* Index header - add more space above Work/About buttons */
 #index-header {
-  padding-top: 40px;
-  padding-bottom: 20px;
+  padding-top: 40px !important;
+  padding-bottom: 20px !important;
 }
 
 .section {
