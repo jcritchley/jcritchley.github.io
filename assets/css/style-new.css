@@ -611,14 +611,14 @@ li {
   margin: 0 auto;
 }
 
-/* Wide images that can break out of content-wrapper */
+/* Wide images - slightly wider than text content but not full viewport */
 .img-wide {
   display: block;
-  max-width: calc(100vw - 40px);
-  width: calc(100vw - 40px);
+  max-width: calc(100% + 100px);
+  width: calc(100% + 100px);
   height: auto;
-  margin-left: calc(-50vw + 50% + 20px);
-  margin-right: calc(-50vw + 50% + 20px);
+  margin-left: -50px;
+  margin-right: -50px;
 }
 
 /* Footer - matches index.html */
