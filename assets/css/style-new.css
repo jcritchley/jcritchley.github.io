@@ -94,12 +94,6 @@ main.index-main {
   margin-top: 30px;
 }
 
-/* Index header - add more space above Work/About buttons */
-#index-header {
-  padding-top: 40px !important;
-  padding-bottom: 20px !important;
-}
-
 /* Index header h5 - add more space between subtitle and nav buttons */
 #index-header h5 {
   margin-bottom: 20px !important;
