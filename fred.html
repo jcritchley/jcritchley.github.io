@@ -91,18 +91,28 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/c3/0.7.20/c3.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOM loaded, checking for chart element...');
+      var chartElement = document.getElementById('chart');
+      console.log('Chart element:', chartElement);
+      
       // Wait a bit for the page to fully render
       setTimeout(function() {
-        var chart = c3.generate({
-          bindto: '#chart',
-          data: {
-            x: 'x',
-            columns: [
-              ['x', 1918, 1950, 1980, 2015],
-              ['data1', 100, 5000, 50000, 194620]
-            ]
-          }
-        });  
+        console.log('Attempting to generate chart...');
+        try {
+          var chart = c3.generate({
+            bindto: '#chart',
+            data: {
+              x: 'x',
+              columns: [
+                ['x', 1918, 1950, 1980, 2015],
+                ['data1', 100, 5000, 50000, 194620]
+              ]
+            }
+          });  
+          console.log('Chart generated successfully:', chart);
+        } catch (e) {
+          console.error('Error generating chart:', e);
+        }
       }, 100);
     });
   </script>
