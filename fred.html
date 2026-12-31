@@ -90,7 +90,7 @@
   <script src="https://d3js.org/d3.v3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/c3/0.7.20/c3.min.js"></script>
   <script>
-    window.onload = function() {
+    document.addEventListener('DOMContentLoaded', function() {
       var chart = c3.generate({
         bindto: '#chart',
         data: {
@@ -123,7 +123,7 @@
           {start:2000, end:2015, class:'y4'},
         ]                                                
       });  
-    };
+    });
   </script>
 
   <script>
