@@ -91,26 +91,18 @@
     </script>
 
 <style type='text/css' media='screen,print'>
+  .ai2html-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  
   #g-Languages_900px-box {
     width: 100%;
   }
   #g-Languages_900px-box .g-artboard {
     margin:0 auto;
-  }
-  
-  /* Ensure proper alignment on narrow screens */
-  @media (max-width: 768px) {
-    .col-lg-8.col-lg-offset-2 {
-      margin-left: 10px;
-    }
-    .col-lg-8.col-lg-offset-2 .g-artboard {
-      margin-left: 0;
-    }
-    #g-Languages_900px-box {
-      margin-left: 0;
-      width: 100%;
-      overflow-x: auto;
-    }
   }
   #g-Languages_900px-box .g-artboard p {
     margin:0;
@@ -474,8 +466,10 @@
         </p>
       </div>
 
+      <!-- AI2HTML in its own container, outside the row constraints -->
+      <div class="ai2html-container">
         <!-- START OF AI2HTML -->      
-        <div id="g-Languages_900px-box" class="ai2html ai2html-box-v5" style="margin-left: 10px;">
+        <div id="g-Languages_900px-box" class="ai2html ai2html-box-v5">
 
   <!-- Artboard: Artboard_1 -->
   <div id="g-Languages_900px-Artboard_1" class="g-artboard" style="width:900px; height:8175.21441777442px;" data-aspect-ratio="0.11" data-min-width="900">
@@ -3056,6 +3050,7 @@
       <p class="g-pstyle1">Highest CT: 34.4 %</p>
     </div>
   </div>
+      </div><!-- end ai2html-container -->
 
     <div class="row centered mt mb" style="margin-left: 10px; text-align: justify; margin-top:0; margin-bottom: 0 !important; ">
       
