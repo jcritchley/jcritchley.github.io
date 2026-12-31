@@ -499,6 +499,16 @@ main.project-page {
   padding: 0 15px;
 }
 
+.content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.content-wrapper p {
+  margin-bottom: 1rem;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
