@@ -164,15 +164,11 @@ main {
   opacity: 1;
 }
 
-/* Mobile: always show titles when in view (scroll-based) */
+/* Mobile: always show titles */
 @media (max-width: 768px) {
   .card-title {
-    opacity: 0;
-    transition: none;
-  }
-  
-  .card.title-visible .card-title {
     opacity: 1;
+    transition: none;
   }
 }
 
