@@ -91,14 +91,19 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/c3/0.7.20/c3.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      console.log('DOM loaded, checking for chart element...');
-      var chartElement = document.getElementById('chart');
-      console.log('Chart element:', chartElement);
+      console.log('DOM loaded');
+      console.log('Checking if c3 is defined:', typeof c3);
+      console.log('Checking if d3 is defined:', typeof d3);
       
       // Wait a bit for the page to fully render
       setTimeout(function() {
         console.log('Attempting to generate chart...');
         try {
+          if (typeof c3 === 'undefined') {
+            console.error('C3 library not loaded!');
+            return;
+          }
+          
           var chart = c3.generate({
             bindto: '#chart',
             data: {
