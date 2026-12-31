@@ -611,14 +611,13 @@ li {
   margin: 0 auto;
 }
 
-/* Wide images - slightly wider than text content but not full viewport */
+/* Images - match text paragraph widths */
 .img-wide {
   display: block;
-  max-width: calc(100% + 100px);
-  width: calc(100% + 100px);
+  max-width: 100%;
+  width: 100%;
   height: auto;
-  margin-left: -50px;
-  margin-right: -50px;
+  margin: 0 auto;
 }
 
 /* Footer - matches index.html */
