@@ -284,23 +284,11 @@
         if (isMobile) {
           // Scroll-based title visibility for mobile
           // Shows the card closest to viewport center
-          // Uses adaptive trigger that accounts for page boundaries
           function updateVisibleTitles() {
             const viewportHeight = window.innerHeight;
             const viewportCenter = viewportHeight / 2;
             let closestCard = null;
             let closestDistance = Infinity;
-            
-            // Get first and last cards for boundary checking
-            const firstCard = cards[0];
-            const lastCard = cards[cards.length - 1];
-            const firstRect = firstCard.getBoundingClientRect();
-            const lastRect = lastCard.getBoundingClientRect();
-            
-            // Check if we're at page boundaries
-            // Use a small threshold to account for header/nav
-            const atTop = firstRect.top <= 100;  // First card is near top of viewport
-            const atBottom = lastRect.bottom >= viewportHeight - 100;  // Last card is near bottom
 
             cards.forEach(card => {
               const rect = card.getBoundingClientRect();
@@ -317,16 +305,6 @@
                 }
               }
             });
-
-            // If at top boundary, force show first card
-            if (atTop && firstRect.bottom > 0) {
-              closestCard = firstCard;
-            }
-            
-            // If at bottom boundary, force show last card
-            if (atBottom && lastRect.top < viewportHeight) {
-              closestCard = lastCard;
-            }
 
             if (closestCard) {
               closestCard.classList.add('title-visible');
