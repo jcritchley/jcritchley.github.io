@@ -49,24 +49,40 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(255,255,255,0.9);
-      padding: 10px 0;
+      background: rgba(255,255,255,0.95);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .navbar-bottom .navbar-brand {
       font-weight: 900;
       font-size: 20px;
       color: #000;
+      text-decoration: none;
     }
 
-    .navbar-bottom .nav > li > a {
+    .navbar-bottom .nav {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar-bottom .nav > li > a,
+    .navbar-bottom .nav > li {
       color: #000;
       font-weight: 900;
       font-size: 20px;
+      text-decoration: none;
+      cursor: pointer;
     }
 
     .navbar-bottom .nav > .active > a {
       border-bottom: 5px solid #000;
+      padding-bottom: 5px;
     }
 
     body {
@@ -589,7 +605,7 @@
       /*pointer-events:none;*/
     }
     .container{
-      z-index:1000002 !important;
+      z-index: auto;
     }
     .eye_container {
       width: 100%;
@@ -861,17 +877,11 @@
 
     <!-- Static navbar -->
     <div class="navbar navbar-bottom" role="navigation">
-      <div class="container">
-        <div class="navbar-header">
-          <a class="navbar-brand" href="index.html" style="margin-left:5px;max-width:50px">JONATHAN CRITCHLEY</a>
-        </div>
-        <div class="navbar-right">
-          <ul class="nav">
-            <li class="active"><a href="index.html">HOME</a></li>
-            <li class="active" id='infoButton'>ABOUT</li>
-          </ul>
-        </div>
-      </div>
+      <a class="navbar-brand" href="index.html">JONATHAN CRITCHLEY</a>
+      <ul class="nav">
+        <li class="active"><a href="index.html">HOME</a></li>
+        <li class="active" id='infoButton'>ABOUT</li>
+      </ul>
     </div>
 
     <div id='infoBox' > 
