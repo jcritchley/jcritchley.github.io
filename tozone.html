@@ -40,7 +40,8 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      z-index:1;
+      z-index: 1;
+      position: relative;
     }
 
     .navbar-bottom {
@@ -86,7 +87,7 @@
     }
 
     body {
-      z-index:1;
+      z-index: auto;
       height: 100%;
       padding: 0;
       overflow: auto;
@@ -97,7 +98,7 @@
     .navbar-brand {
       font-weight: 900;
       font-size:20px;
-      margin-left: -50px;
+      margin-left: 0;
     }
 
     /* Infobox */
@@ -544,29 +545,16 @@
 
     #cn_tower {
       position: absolute;
-     /* width: 500px;*/
       height:500px;
       width: 350px;
-      /*background:#fff;*/
-      -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";       /* IE 8 */
-      filter: alpha(opacity=0);  /* IE 5-7 */
-      -moz-opacity: 0.0;          /* Netscape */
-      -khtml-opacity: 0.0;        /* Safari 1.x */
-      opacity: 0.0;               /* Good browsers */      
-      z-index:99;
-/*      color:#999999;*/
-/*      text-align: center;
-      padding:8px;*/
+      z-index: 60;
       display:none;
       opacity:0.9;
       top: 20vh;
-/*      top:100px;*/
       right: 0;
-/*      bottom:260px;*/
       margin: auto;
       background-color: transparent;
-/*      background: transparent !important;
-*/      background: none !important;
+      background: none !important;
       pointer-events:none;
     }
 
@@ -579,14 +567,12 @@
       left:0;
       right:0;
       bottom:0;
-      z-index:2;
+      z-index: 50;
       display:none;
       overflow:hidden;
       transform: translate3d(0, 0, 0);
       overflow-y:hidden !important;
       -webkit-overflow-scrolling:touch !important;
-      /*background: none !important;*/
-      /*pointer-events:none;*/
     }
     .container{
       z-index: auto;
