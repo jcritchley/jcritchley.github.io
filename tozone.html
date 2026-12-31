@@ -1,25 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="assets/ico/favicon.ico">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="shortcut icon" href="assets/ico/favicon.ico">
 
-    <title>Toronto 3D Zoning</title>
+  <title>Toronto 3D Zoning</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style-new.css" rel="stylesheet">
 
-    <!-- Custom styles for this template -->
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
-
-    <!-- jQuery -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-  
     <!-- Google Analytics -->
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -32,15 +27,10 @@
     </script>  
 
     <!-- Mapbox -->
-<script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.0/mapbox-gl.js'></script>
-<link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.0/mapbox-gl.css' rel='stylesheet' />
+<script src='https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.js'></script>
+<link href='https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.css' rel='stylesheet' />
 
 
-
-    <!-- Load perfect-scrollbar -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.10/css/perfect-scrollbar.min.css"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.10/js/min/perfect-scrollbar.jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.10/js/min/perfect-scrollbar.min.js"></script>
 
     <style>
 
@@ -844,24 +834,17 @@
     </div>
 
     <!-- Static navbar -->
-    <div class="navbar navbar-default navbar-fixed-bottom" role="navigation">
+    <div class="navbar" role="navigation">
       <div class="container">
         <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="sr-only">Toronto Ward Boundary Review</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
           <a class="navbar-brand" href="index.html" style="margin-left:5px;max-width:50px">JONATHAN CRITCHLEY</a>
         </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
+        <div class="navbar-right">
+          <ul class="nav">
             <li class="active"><a href="index.html">HOME</a></li>
             <li class="active" id='infoButton'>ABOUT</li>
           </ul>
-        </div><!--/.nav-collapse -->
-
+        </div>
       </div>
     </div>
 
@@ -1088,63 +1071,57 @@
 
       });
       
-      //Informaiton Pannel 
-      $(function() {
-      $('#infoBox').perfectScrollbar();
-      $('#ratio_infoBox').perfectScrollbar();
-      });
-
-      $(document).ready(function(){
-      $("#infoButton").click(function(){
-        $("#infoClose").toggle();
-        $("#infoBox").toggle();  
-
-      });
-      $("#infoClose").click(function(){
-        $("#infoClose").toggle();
-        $("#infoBox").toggle();  
-   
-      });  
-      });
-
-      // controls displaying CN tower SVG and styling layers
-      $(document).ready(function(){
-      $("#mapboxfull").click(function(){
-        $("#cn_tower").toggle();  
-        $(".move-area").toggle(); 
-        map.setPaintProperty('ZONING_ZONE_CATAGORIES_WGS84-38skdf', 'fill-color', '#0A0A0A');
-        map.setPaintProperty('BuildingFootprint', 'fill-extrusion-color', '#666666');
-      }); 
-
-      $("#XMLID_2_").click(function(){
-        location.href = 'ratiocity_linked.html'
-        $("#ratio_infoClose").toggle();
-        $("#ratio_infoBox").toggle(); 
-      });
-      });
-     
-
-      //This is a pen based off of Codewoofy's eyes follow mouse. It is just cleaned up, face removed, and then made to be a little more cartoony. https://codepen.io/Codewoofy/pen/VeBJEP
-
-      $("body").mousemove(function(event) {
-        var eye = $(".eye");
-        var x = (eye.offset().left) + (eye.width() / 2);
-        var y = (eye.offset().top) + (eye.height() / 2);
-        var rad = Math.atan2(event.pageX - x, event.pageY - y);
-        var rot = (rad * (180 / Math.PI) * -1) + 180;
-        eye.css({
-          '-webkit-transform': 'rotate(' + rot + 'deg)',
-          '-moz-transform': 'rotate(' + rot + 'deg)',
-          '-ms-transform': 'rotate(' + rot + 'deg)',
-          'transform': 'rotate(' + rot + 'deg)'
+      //Information Pannel 
+      document.addEventListener('DOMContentLoaded', function() {
+        // Info box toggle
+        document.getElementById('infoButton').addEventListener('click', function() {
+          document.getElementById('infoClose').style.display = 
+            document.getElementById('infoClose').style.display === 'block' ? 'none' : 'block';
+          document.getElementById('infoBox').style.display = 
+            document.getElementById('infoBox').style.display === 'block' ? 'none' : 'block';
         });
-      });      
+
+        document.getElementById('infoClose').addEventListener('click', function() {
+          document.getElementById('infoClose').style.display = 'none';
+          document.getElementById('infoBox').style.display = 'none';
+        });
+
+        // CN tower toggle and layer styling
+        document.getElementById('mapboxfull').addEventListener('click', function() {
+          var cnTower = document.getElementById('cn_tower');
+          var moveArea = document.querySelector('.move-area');
+          cnTower.style.display = cnTower.style.display === 'block' ? 'none' : 'block';
+          moveArea.style.display = moveArea.style.display === 'block' ? 'none' : 'block';
+          map.setPaintProperty('ZONING_ZONE_CATAGORIES_WGS84-38skdf', 'fill-color', '#0A0A0A');
+          map.setPaintProperty('BuildingFootprint', 'fill-extrusion-color', '#666666');
+        });
+
+        // Resolve link
+        document.getElementById('XMLID_2_').addEventListener('click', function() {
+          location.href = 'ratiocity_linked.html';
+          document.getElementById('ratio_infoClose').style.display = 'none';
+          document.getElementById('ratio_infoBox').style.display = 'none';
+        });
+      });
+
+      // Eyes follow mouse
+      document.addEventListener('DOMContentLoaded', function() {
+        var eye = document.querySelector('.eye');
+        if (eye) {
+          document.body.addEventListener('mousemove', function(event) {
+            var rect = eye.getBoundingClientRect();
+            var x = rect.left + rect.width / 2;
+            var y = rect.top + rect.height / 2;
+            var rad = Math.atan2(event.pageX - x, event.pageY - y);
+            var rot = (rad * (180 / Math.PI) * -1) + 180;
+            eye.style.transform = 'rotate(' + rot + 'deg)';
+          });
+        }
+      });
       </script>
 
     <!-- Bootstrap
     ================================================== -->
     <!-- Placed at the end of the document so the pages load faster -->
-
-    <script src="assets/js/bootstrap.min.js"></script>
   </body>
 </html>
