@@ -51,12 +51,18 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(255,255,255,0.95);
+      background: transparent;
       padding: 15px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       min-height: auto;
+      pointer-events: none;
+    }
+
+    .navbar-bottom .navbar-brand,
+    .navbar-bottom .nav {
+      pointer-events: auto;
     }
 
     .navbar-bottom .navbar-brand {
@@ -64,6 +70,9 @@
       font-size: 20px;
       color: #000;
       text-decoration: none;
+      background: rgba(255,255,255,0.8);
+      padding: 8px 15px;
+      border-radius: 4px;
     }
 
     .navbar-bottom .nav {
@@ -81,6 +90,9 @@
       font-size: 20px;
       text-decoration: none;
       cursor: pointer;
+      background: rgba(255,255,255,0.8);
+      padding: 8px 15px;
+      border-radius: 4px;
     }
 
     .navbar-bottom .nav > .active > a {
@@ -851,8 +863,8 @@
     <div class="navbar navbar-bottom" role="navigation">
       <a class="navbar-brand" href="index.html">JONATHAN CRITCHLEY</a>
       <ul class="nav">
-        <li class="active"><a href="index.html">HOME</a></li>
-        <li class="active" id='infoButton'>ABOUT</li>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="#" id='infoButton'>ABOUT</a></li>
       </ul>
     </div>
 
